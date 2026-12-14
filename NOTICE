@@ -1,0 +1,37 @@
+fingerprint_grow component for ESPHome
+Copyright (c) 2026 Durin-Dragonspire
+
+This component is licensed under the GNU General Public License version 3
+(GPL-3.0). See the LICENSE file for the full text.
+
+It is a modified version of the fingerprint_grow component of ESPHome
+(https://github.com/esphome/esphome), which is based on Adafruit's
+fingerprint sensor library
+(https://github.com/adafruit/Adafruit-Fingerprint-Sensor-Library).
+ESPHome publishes its C++ files under GPL-3.0 and its Python files under the
+MIT License. The MIT notice for the Python files that come from ESPHome
+follows, as that license requires.
+
+-------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2019 ESPHome
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
