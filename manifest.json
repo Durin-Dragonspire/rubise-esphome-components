@@ -1,0 +1,21 @@
+{
+  "component": "fingerprint_grow",
+  "component_protocol_version": 2,
+  "component_version": "4.0.0",
+  "files": {
+    "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "NOTICE": "1b102d88e319f32f86ad0988adaa59230e5a3d342dce67bb866bcf999863e1df",
+    "components/fingerprint_grow/__init__.py": "e3b0e3ad3cc7a490b14b5413cce80d332ac64ced137c1be7d2fdb58da01ad008",
+    "components/fingerprint_grow/binary_sensor.py": "ac3f83279959cd7f7858a1fb5eb90c293d700ea44ca931fc4847fd08c373cd51",
+    "components/fingerprint_grow/fingerprint_grow.cpp": "5f624d98fb8d3018806d17521b0b4a10be7747256d9b8d591aa1c78db8bc86e7",
+    "components/fingerprint_grow/fingerprint_grow.h": "155e62df3e2c0bd09ab5fbf0ea2f0cc794bb5dd84642c9ec518374f09d997a6d",
+    "components/fingerprint_grow/sensor.py": "2196e949369ee80904b9b6b8491f1451c0dd8b3ecfe4dae25cef536282f16051"
+  },
+  "firmware_protocol_version": 2,
+  "manifest_version": 2,
+  "protocol_version": 2,
+  "release_commit": "",
+  "release_status": "published",
+  "release_tag": "fingerprint-grow-v4.0.0",
+  "repository": "https://github.com/Durin-Dragonspire/rubise-esphome-components"
+}
