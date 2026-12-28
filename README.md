@@ -1,48 +1,82 @@
+![RUBISE Home Alarm: the crest, a penguin in red holding a ruby inside a gold-edged shield, beside the name](images/banner.webp)
+
 # RUBISE ESPHome Components
 
-ESPHome components used by [RUBISE Home Alarm](https://rubise.eu/), an alarm
-system for Home Assistant. They work in any ESPHome configuration, and RUBISE
-Home Alarm can generate that configuration for you.
+The ESPHome components used by [RUBISE Home Alarm](https://rubise.eu/), an alarm
+that runs inside Home Assistant. RUBISE can write the ESPHome configuration for
+you, and the components also work in **any ESPHome configuration** of your own.
 
-| Component | What it is | Current release |
-|---|---|---|
-| [`fingerprint_grow`](#fingerprint_grow) | Grow fingerprint readers with a protected module | `fingerprint-grow-v4.0.0` |
+[![Current release: fingerprint-grow-v4.0.0](https://img.shields.io/badge/Release-fingerprint--grow--v4.0.0-650E28)](RELEASES.md)
+[![Tested with ESPHome 2026.11.3](https://img.shields.io/badge/Tested%20with-ESPHome%202026.11.3-650E28)](https://esphome.io/)
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-650E28)](LICENSE)
+[![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-Support-650E28?logo=buymeacoffee&logoColor=white)](https://buymeacoffee.com/durindragoo)
 
-## fingerprint_grow
+[Fingerprint readers](#fingerprint-readers) ·
+[Add it to a device](#add-it-to-a-device) ·
+[Upgrading](#upgrading) ·
+[Security](#security) ·
+[Support](#support) ·
+[License](#license) ·
+[Releases](RELEASES.md) ·
+[Website and documentation](https://rubise.eu/)
 
-An extended version of ESPHome's
-[`fingerprint_grow`](https://esphome.io/components/fingerprint_grow/) component
-for the Grow fingerprint readers that ESPHome supports. Everything the original
-does still works: enrolling, matching, deleting, LED control, the sensing pin
-and power saving. On top of that, it adds what an alarm system needs.
+There is one component so far:
 
-### What it adds
+| Component | What it is for | Current release |
+| --- | --- | --- |
+| [`fingerprint_grow`](#fingerprint-readers) | Grow fingerprint readers, with protection against a swapped module | `fingerprint-grow-v4.0.0` |
 
-- **Module protection.** The fingerprint module gets its own random password
-  and address. The device then notices a module that was swapped or tampered
-  with and can't authenticate. Provisioning runs in recoverable steps and
-  survives a power cut or an interrupted address change.
-- **Secrets stay out of the YAML.** The password and address are sent to the
-  device over ESPHome's encrypted native API when they're needed. They are
-  never written into the configuration.
-- **Verified matches.** A match is confirmed only after the device has checked
-  the module's password and address, and each match can be confirmed once,
-  within a few seconds.
-- **Enrollment tracking.** The enroll action takes an `enrollment_id`, so Home
-  Assistant knows which request a result belongs to, and failures come with a
-  specific reason.
-- **Inventory.** The device reports the module's capacity, security level and
-  occupied slots.
-- **Stricter communication.** Malformed or unexpected replies from the module
-  are rejected instead of misread.
+## Fingerprint readers
 
-### Add it to a device
+Most fingerprint modules store fingerprints in numbered slots inside the module
+itself. If someone replaces the module with a similar one, the fingerprints saved
+in the new one can be accepted as valid.
 
-The easiest way is RUBISE Home Alarm's ESPHome YAML Builder: it generates the
-whole device configuration, including this component, and handles provisioning
-from Home Assistant.
+This is an extended version of ESPHome's own
+[`fingerprint_grow`](https://esphome.io/components/fingerprint_grow/) component,
+made to prevent that. It supports the same Grow readers, and everything the
+original does still works: enrolling, matching and deleting fingerprints, the LED,
+the sensing pin and power saving.
 
-To add it by hand, put this in the device's YAML:
+### Protecting the module
+
+During setup the module gets its own **random password and address**. A module that
+was swapped, reset or moved from another device doesn't answer to them, so the
+device can tell that it's not the same one.
+
+Setup runs in small steps. If the power goes out or the address change is
+interrupted, it can **recover** and continue.
+
+The password and address are **never written in the YAML**. They are sent to the
+device over ESPHome's encrypted native API when they're needed.
+
+### Checking each match
+
+When a finger matches, the device can check the module's password and address before
+the match counts. Each match can be confirmed **only once**, and only within
+five seconds.
+
+### Enrolling and slots
+
+The enroll action accepts an `enrollment_id`, so Home Assistant knows which request
+a result belongs to. If enrollment fails, you get the **specific reason**.
+
+The device also reports the module's capacity, its security level and which slots
+are in use. Malformed or unexpected replies from the module are rejected.
+
+## Add it to a device
+
+### With RUBISE
+
+The easiest way is the **YAML Builder** in RUBISE's ESPHome Manager. It writes the
+whole configuration for the device, including this component. After you flash the
+device, you set up the module's protection from Home Assistant.
+
+![The YAML Builder in RUBISE's ESPHome Manager, with an entrance keypad, an RF receiver and a garage status display](images/esphome-builder.webp)
+
+### By hand
+
+Add this to the device's YAML:
 
 ```yaml
 external_components:
@@ -57,15 +91,21 @@ external_components:
 
 Then configure `fingerprint_grow` as described in
 [ESPHome's documentation](https://esphome.io/components/fingerprint_grow/).
-The protection features are controlled through the component's `rubise_*`
-methods, for example `rubise_verify`; [RELEASES.md](RELEASES.md) lists them.
 
-Always pin a release tag, never a branch. A published tag never changes, so a
-device builds exactly the same code every time.
+This alone **doesn't turn the protection on**. Your configuration has to call the
+component's `rubise_*` methods to set up the module and check each match, for
+example `rubise_verify_pending_match`. They are listed in
+[RELEASES.md](RELEASES.md#control-methods).
 
-The first build downloads the component from GitHub. For a device without
-internet access, copy the `components/fingerprint_grow` folder of a release
-into your ESPHome configuration folder and use a `local` source instead:
+Always use a **release tag** in `ref`, never a branch. A published tag doesn't
+change, so the device is always built from the same code.
+
+### Without internet access
+
+The first build downloads the component from GitHub. If your ESPHome can't reach
+the internet, copy the `components/fingerprint_grow` folder of a release to
+`components/fingerprint_grow` in your ESPHome configuration folder, and use this
+instead:
 
 ```yaml
 external_components:
@@ -76,27 +116,30 @@ external_components:
       - fingerprint_grow
 ```
 
-### Releases and upgrading
+## Upgrading
 
-[RELEASES.md](RELEASES.md) describes each release: what changed, its protocol
-versions, and whether readers need a new flash. Each release includes a
-`manifest.json` with the SHA-256 checksum of every file, so you can check that
-what you build is what was published.
+Read the [release notes](RELEASES.md) first. They say what changed, which protocol
+versions the release uses and whether readers need to be flashed again.
 
-To upgrade, let RUBISE Home Alarm generate the YAML again, or change `ref` to
-the new tag. Read the release notes first.
+Then generate the YAML again in RUBISE, or change `ref` to the new tag, and flash
+the device.
+
+Each release includes a `manifest.json` with the **SHA-256 checksum** of every
+component file, so you can check that your copy is the one that was published.
 
 ## Security
 
-[SECURITY.md](SECURITY.md) explains what module protection does and doesn't
-protect against, and how to report a vulnerability.
+The protection detects a different module. It can't stop someone who already has the
+password and address, or who controls the device itself. [SECURITY.md](SECURITY.md)
+explains the limits and how to report a vulnerability privately.
 
 ## Support
 
-See [SUPPORT.md](SUPPORT.md).
+[SUPPORT.md](SUPPORT.md) lists what to check before you open an issue and what to
+include in it.
 
 ## License
 
-[GPL-3.0](LICENSE). The `fingerprint_grow` component is a modified version of
-ESPHome's `fingerprint_grow` component. [NOTICE](NOTICE) gives the attribution
+The components are free software under the [GPL-3.0](LICENSE). `fingerprint_grow` is
+a modified version of ESPHome's component. [NOTICE](NOTICE) gives the attribution
 and keeps ESPHome's MIT notice for the Python files that come from ESPHome.
