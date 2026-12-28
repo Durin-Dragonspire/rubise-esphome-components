@@ -8,7 +8,7 @@
 | Runtime-control ABI | `2` |
 | Firmware/Home Assistant status handshake | `2` |
 | Generated contract revision | `4` |
-| Tag commit | `a7ad773bf05f98fd2df351218f5245216316e88e` |
+| Tag commit | `1adb0754febb2d0916c88c700ef4f249e649ecdf` |
 | Tested with | ESPHome 2026.11.3, ESP32 |
 
 The first release in this repository: ESPHome's `fingerprint_grow` component
