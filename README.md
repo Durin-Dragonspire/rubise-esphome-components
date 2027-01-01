@@ -7,7 +7,7 @@ that runs inside Home Assistant. RUBISE can write the ESPHome configuration for
 you, and the components also work in **any ESPHome configuration** of your own.
 
 [![Current release: fingerprint-grow-v4.0.0](https://img.shields.io/badge/Release-fingerprint--grow--v4.0.0-650E28)](RELEASES.md)
-[![Tested with ESPHome 2026.11.3](https://img.shields.io/badge/Tested%20with-ESPHome%202026.11.3-650E28)](https://esphome.io/)
+[![Tested with ESPHome 2026.12.3](https://img.shields.io/badge/Tested%20with-ESPHome%202026.12.3-650E28)](https://esphome.io/)
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-650E28)](LICENSE)
 [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-Support-650E28?logo=buymeacoffee&logoColor=white)](https://buymeacoffee.com/durindragoo)
 
